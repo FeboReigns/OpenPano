@@ -2,7 +2,7 @@
 // Date: Wed Nov 22 15:45:13 2017 +0800
 // Author: Yuxin Wu
 
-
+#include "common/common.hh"
 #include "stitcher.hh"
 
 #include <limits>
@@ -177,7 +177,7 @@ void Stitcher::build_linear_simple() {
   // when estimate_camera is not used, homo is KRRK(2d-2d), not KR(2d-3d)
   // need to somehow normalize(guess) focal length to make non-flat projection work
   double f = -1;
-  if (not TRANS)    // the estimation method only works under fixed-center projection
+ if (not TRANS)    // the estimation method only works under fixed-center projection
     f = Camera::estimate_focal(pairwise_matches);
   if (f <= 0) {
     print_debug("Cannot estimate focal. Will use a naive one.\n");

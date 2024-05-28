@@ -4,6 +4,7 @@
 #include "multiband.hh"
 #include "lib/imgproc.hh"
 #include "feature/gaussian.hh"
+#include "../common/common.hh"
 
 using namespace std;
 namespace pano {
