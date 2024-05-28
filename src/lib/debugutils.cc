@@ -10,8 +10,8 @@
 #include <cstdarg>
 #include <map>
 #ifdef _MSC_VER
-#include <filesystem>
-using namespace std::tr2::sys;
+//#include <filesystem>
+//using namespace std::tr2::sys;
 #else
 #include <libgen.h>
 #endif
@@ -29,30 +29,52 @@ void __m_assert_check__(bool val, const char *expr, const char *file, const char
 }
 
 
-void __print_debug__(const char *file, const char *func, int line, const char *fmt, ...) {
-	static map<int, string> colormap;
-	if (! colormap[line].length()) {
-		int color = std::hash<int>()(line) % 5;
-#pragma omp critical
-		colormap[line] = TERM_COLOR(color);
-	}
+//void __print_debug__(const char *file, const char *func, int line, const char *fmt, ...) {
+//	static map<int, string> colormap;
+//	if (! colormap[line].length()) {
+//		int color = std::hash<int>()(line) % 5;
+//#pragma omp critical
+//		colormap[line] = TERM_COLOR(color);
+//	}
+//
+//#ifdef _MSC_VER
+//  std::tr2::sys::path _fbase(file);
+//  auto fbase = _fbase.stem().c_str();
+//#else
+//  char *fdup = strdup(file);
+//  char *fbase = basename(fdup);
+//#endif
+//  c_fprintf(colormap[line].c_str(), stderr, "[%s@%s:%d] ", func, fbase, line);
+//  free(fdup);
+//
+//	va_list ap;
+//	va_start(ap, fmt);
+//	vfprintf(stderr, fmt, ap);
+//	va_end(ap);
+//}
 
-#ifdef _MSC_VER
-  std::tr2::sys::path _fbase(file);
-  auto fbase = _fbase.stem().c_str();
-#else
-  char *fdup = strdup(file);
-  char *fbase = basename(fdup);
-#endif
-  c_fprintf(colormap[line].c_str(), stderr, "[%s@%s:%d] ", func, fbase, line);
-  free(fdup);
 
-	va_list ap;
-	va_start(ap, fmt);
-	vfprintf(stderr, fmt, ap);
-	va_end(ap);
+
+void __print_debug__(const char* file, const char* func, int line, const char* fmt, ...) {
+    static map<int, string> colormap;
+    if (!colormap[line].length()) {
+        int color = hash<int>()(line) % 5;
+        // Assuming TERM_COLOR(color) returns the color string.
+        colormap[line] = TERM_COLOR(color);
+    }
+
+    // Extract file base name
+    const char* fbase = strrchr(file, '/');
+    if (!fbase) fbase = strrchr(file, '\\'); // For Windows
+    if (!fbase) fbase = file; // If no path separator found, use the whole file name
+
+    c_fprintf(colormap[line].c_str(), stderr, "[%s@%s:%d] ", func, fbase, line);
+
+    va_list ap;
+    va_start(ap, fmt);
+    vfprintf(stderr, fmt, ap);
+    va_end(ap);
 }
-
 
 void error_exit(const char *msg) {
 	c_fprintf(COLOR_RED, stderr, "error: %s\n", msg);

@@ -219,8 +219,15 @@ void work(int argc, char* argv[]) {
 		CylinderStitcher p(move(imgs));
 		res = p.build();
 	} else {
+        auto startTime = std::chrono::steady_clock::now();
 		Stitcher p(move(imgs));
+
 		res = p.build();
+        auto endTime = std::chrono::steady_clock::now();
+        // 计算程序运行时间
+        auto duration = std::chrono::duration_cast<std::chrono::milliseconds>(endTime - startTime).count();
+        // 打印程序运行时间
+        std::cout << "程序运行时间: " << duration << " 毫秒" << std::endl;
 	}
 
 	if (CROP) {
@@ -237,7 +244,7 @@ void work(int argc, char* argv[]) {
 void init_config() {
 #define CFG(x) \
 	x = Config.get(#x)
-	const char* config_file = "config.cfg";
+	const char* config_file = "E:/new/OpenPano/src/config.cfg";
 	ConfigParser Config(config_file);
 	CFG(CYLINDER);
 	CFG(TRANS);

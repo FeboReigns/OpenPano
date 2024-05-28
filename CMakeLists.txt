@@ -1,6 +1,8 @@
 cmake_minimum_required (VERSION 3.20)
 project (OpenPano LANGUAGES CXX)
 
+set (CMAKE_CXX_STANDARD 14)
+
 option(BUILD_SHARED_LIBS "Build using shared libraries" ON)
 # set a default build type if none was provided
 # this has to be done before the project() instruction!

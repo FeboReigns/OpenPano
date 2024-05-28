@@ -1,5 +1,5 @@
 
-add_library(lodepng lodepng/lodepng.cc)
+add_library(lodepng STATIC lodepng/lodepng.cc)
 target_include_directories(lodepng SYSTEM PUBLIC
 	 $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/>
 )
