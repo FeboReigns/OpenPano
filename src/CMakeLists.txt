@@ -11,7 +11,7 @@ endif()
 # if(JPEG_FOUND)
 # 	include_directories("E:/new/LibjpegForWindows-master/jpeg-9c/Include")
 # endif()
-include_directories("E:/new/LibjpegForWindows-master/jpeg-9c/Include")
+include_directories(${CMAKE_CURRENT_SOURCE_DIR}/../addition-lib/jpeg-9c/Include)
 
 
 # find_package(Eigen3 REQUIRED)
@@ -19,14 +19,14 @@ include_directories(${CMAKE_CURRENT_SOURCE_DIR})
 add_subdirectory(${CMAKE_CURRENT_SOURCE_DIR}/third-party/)
 
 # add_definitions(${EIGEN3_DEFINITIONS})
-include_directories("E:/new/OpenPano/include1111")
+include_directories(${CMAKE_CURRENT_SOURCE_DIR}/../addition-lib/Eigen3)
 
 # find sources
 file(GLOB SOURCES feature/*.cc stitch/*.cc lib/*.cc)
 
 
 add_library(openpano STATIC  ${SOURCES})	# TODO shared?
-target_link_libraries(openpano "E:/new/LibjpegForWindows-master/jpeg-9c/Lib/static_x64/jpeg.lib" lodepng)
+target_link_libraries(openpano ${CMAKE_CURRENT_SOURCE_DIR}/../addition-lib/jpeg-9c/Lib/static_x64/jpeg.lib lodepng)
 
 add_executable(image-stitching main.cc)
 target_link_libraries(image-stitching openpano)
