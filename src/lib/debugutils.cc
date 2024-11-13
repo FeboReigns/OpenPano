@@ -19,13 +19,13 @@ using namespace std;
 
 #include "utils.hh"
 
-void __m_assert_check__(bool val, const char *expr, const char *file, const char *func, int line) {
-	if (val)
-		return;
-	c_fprintf(COLOR_RED, stderr, "assertion \"%s\" failed, in %s, (%s:%d)\n",
-			expr, func, file, line);
-	abort();
-	//exit(1);
+void __m_assert_check__(bool val, const char* expr, const char* file, const char* func, int line) {
+    if (val)
+        return;
+    c_fprintf(COLOR_RED, stderr, "assertion \"%s\" failed, in %s, (%s:%d)\n",
+        expr, func, file, line);
+    abort();
+    //exit(1);
 }
 
 
@@ -76,7 +76,7 @@ void __print_debug__(const char* file, const char* func, int line, const char* f
     va_end(ap);
 }
 
-void error_exit(const char *msg) {
-	c_fprintf(COLOR_RED, stderr, "error: %s\n", msg);
-	exit(1);
+void error_exit(const char* msg) {
+    c_fprintf(COLOR_RED, stderr, "error: %s\n", msg);
+    exit(1);
 }

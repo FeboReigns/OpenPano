@@ -8,26 +8,26 @@
 #include "common/common.hh"
 
 namespace pano {
-struct SSPoint;
+    struct SSPoint;
 
-class OrientationAssign {
-	public:
-		OrientationAssign(
-				const DOGSpace& dog, const ScaleSpace& ss,
-				const std::vector<SSPoint>& keypoints);
+    class OrientationAssign {
+    public:
+        OrientationAssign(
+            const DOGSpace& dog, const ScaleSpace& ss,
+            const std::vector<SSPoint>& keypoints);
 
-		OrientationAssign(const OrientationAssign&) = delete;
-		OrientationAssign& operator = (const OrientationAssign&) = delete;
+        OrientationAssign(const OrientationAssign&) = delete;
+        OrientationAssign& operator = (const OrientationAssign&) = delete;
 
-		// assign orientation to each SSPoint
-		std::vector<SSPoint> work() const;
+        // assign orientation to each SSPoint
+        std::vector<SSPoint> work() const;
 
-	protected:
-		const DOGSpace& dog;
-		const ScaleSpace& ss;
-		const std::vector<SSPoint>& points;
+    protected:
+        const DOGSpace& dog;
+        const ScaleSpace& ss;
+        const std::vector<SSPoint>& points;
 
-		std::vector<float> calc_dir(const SSPoint& p) const;
-};
+        std::vector<float> calc_dir(const SSPoint& p) const;
+    };
 
 }
