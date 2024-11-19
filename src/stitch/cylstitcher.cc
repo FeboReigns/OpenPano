@@ -170,7 +170,7 @@ namespace pano {
 
         LinearBlender blender;
         ImageRef tmp("this_should_not_be_used");
-        tmp.img = new Mat32f(img);
+        tmp.img = std::make_shared<Mat32f>(Mat32f(img));
         tmp._width = img.width(), tmp._height = img.height();
         blender.add_image(
             Coor(0, 0), Coor(w, h), tmp,

@@ -31,6 +31,14 @@ target_link_libraries(openpano ${CMAKE_CURRENT_SOURCE_DIR}/../addition-lib/jpeg-
 add_executable(image-stitching main.cc)
 target_link_libraries(image-stitching openpano)
 
+add_executable(image-stitching2 main2.cc svcccc.cpp svcccc.h)
+target_link_libraries(image-stitching2 openpano)
+
+set(OpenCV_DIR "E:/opencv4.9.0/ss_build")
+find_package(OpenCV REQUIRED)
+target_include_directories(image-stitching2 INTERFACE ${OpenCV_INCLUDE_DIRS})
+target_link_libraries(image-stitching2  ${OpenCV_LIBS})
+
 # if (NOT JPEG_FOUND)
 # 	target_compile_definitions(openpano PUBLIC DISABLE_JPEG)
 # 	target_compile_definitions(image-stitching PUBLIC DISABLE_JPEG)
