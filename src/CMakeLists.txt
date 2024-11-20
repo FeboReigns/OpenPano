@@ -31,8 +31,19 @@ target_link_libraries(openpano ${CMAKE_CURRENT_SOURCE_DIR}/../addition-lib/jpeg-
 add_executable(image-stitching main.cc)
 target_link_libraries(image-stitching openpano)
 
-add_executable(image-stitching2 main2.cc svcccc.cpp svcccc.h)
-target_link_libraries(image-stitching2 openpano)
+###把openpano再包装一层，封装为基于opencv的库
+add_library(image-stitching_lib SHARED svcccc.cpp svcccc.h)#STATIC  SHARED
+target_link_libraries(image-stitching_lib PRIVATE openpano)
+
+set(OpenCV_DIR "E:/opencv4.9.0/ss_build")
+find_package(OpenCV REQUIRED)
+target_include_directories(image-stitching_lib INTERFACE ${OpenCV_INCLUDE_DIRS})
+target_link_libraries(image-stitching_lib PUBLIC  ${OpenCV_LIBS})
+
+
+add_executable(image-stitching2 main2.cc svcccc.h)
+target_link_libraries(image-stitching2  image-stitching_lib)
+
 
 set(OpenCV_DIR "E:/opencv4.9.0/ss_build")
 find_package(OpenCV REQUIRED)
@@ -44,9 +55,9 @@ target_link_libraries(image-stitching2  ${OpenCV_LIBS})
 # 	target_compile_definitions(image-stitching PUBLIC DISABLE_JPEG)
 # endif()
 
-find_package(Python3 COMPONENTS Interpreter Development)
-find_package(pybind11 CONFIG)
-if(Python3_Development_FOUND AND BUILD_SHARED_LIBS AND pybind11_FOUND)
-  pybind11_add_module(pyopenpano python/pybind.cc)
-  target_link_libraries(pyopenpano PRIVATE openpano)
-endif()
+#find_package(Python3 COMPONENTS Interpreter Development)
+#find_package(pybind11 CONFIG)
+#if(Python3_Development_FOUND AND BUILD_SHARED_LIBS AND pybind11_FOUND)
+#  pybind11_add_module(pyopenpano python/pybind.cc)
+#  target_link_libraries(pyopenpano PRIVATE openpano)
+#endif()

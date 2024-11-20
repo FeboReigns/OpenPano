@@ -41,7 +41,10 @@ if(MSVC)
 else()
 	add_definitions(-O3 -march=native -Wall -Wextra)
 endif()
-add_definitions(-DDEBUG)
+
+if (CMAKE_BUILD_TYPE STREQUAL "Debug")
+    add_definitions(-DDEBUG)
+endif()
 
 
 add_subdirectory(src)
