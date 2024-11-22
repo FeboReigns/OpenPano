@@ -2,7 +2,7 @@
 
 #include "opencv2/opencv.hpp"
 
-namespace ssPanoStitch {
+namespace OpenPanoStitch {
 
     __declspec(dllexport) void execute(cv::Mat& dst, std::vector<cv::Mat> images);
     // 设置CYLINDER变量的值

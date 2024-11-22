@@ -32,17 +32,20 @@ add_executable(image-stitching main.cc)
 target_link_libraries(image-stitching openpano)
 
 ###把openpano再包装一层，封装为基于opencv的库
-add_library(image-stitching_lib SHARED svcccc.cpp svcccc.h)#STATIC  SHARED
-target_link_libraries(image-stitching_lib PRIVATE openpano)
+add_library(image_stitching_lib SHARED open_pano_stitching_lib.cpp open_pano_stitching_lib.h)#STATIC  SHARED
+target_link_libraries(image_stitching_lib PRIVATE openpano)
 
 set(OpenCV_DIR "E:/opencv4.9.0/ss_build")
 find_package(OpenCV REQUIRED)
-target_include_directories(image-stitching_lib INTERFACE ${OpenCV_INCLUDE_DIRS})
-target_link_libraries(image-stitching_lib PUBLIC  ${OpenCV_LIBS})
+target_include_directories(image_stitching_lib INTERFACE ${OpenCV_INCLUDE_DIRS})
+target_link_libraries(image_stitching_lib PUBLIC  ${OpenCV_LIBS})
+set_target_properties(image_stitching_lib PROPERTIES
+    DEBUG_POSTFIX "d"
+)
 
 
-add_executable(image-stitching2 main2.cc svcccc.h)
-target_link_libraries(image-stitching2  image-stitching_lib)
+add_executable(image-stitching2 main2.cc open_pano_stitching_lib.h)
+target_link_libraries(image-stitching2  image_stitching_lib)
 
 
 set(OpenCV_DIR "E:/opencv4.9.0/ss_build")
